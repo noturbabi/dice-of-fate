@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dice of Fate</title>
+
+<style>
+
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    background:#06152f;
+    color:white;
+    font-family:Georgia, serif;
+    overflow:hidden;
+}
+
+h1{
+    font-size:56px;
+    margin-bottom:10px;
+}
+
+.subtitle{
+    opacity:.8;
+    margin-bottom:40px;
+}
+
+.dice{
+    font-size:120px;
+    cursor:pointer;
+    transition:transform .5s;
+}
+
+.dice:hover{
+    transform:scale(1.1);
+}
+
+.roll{
+    animation:spin .6s ease;
+}
+
+@keyframes spin{
+    0%{transform:rotate(0deg);}
+    100%{transform:rotate(360deg);}
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    justify-content:center;
+    align-items:center;
+}
+
+.card{
+    background:#0b2147;
+    width:500px;
+    max-width:90%;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    border:1px solid rgba(255,255,255,.15);
+}
+
+.author{
+    font-size:32px;
+    margin-bottom:20px;
+}
+
+.quote{
+    font-size:20px;
+    line-height:1.6;
+    margin-bottom:30px;
+}
+
+button{
+    background:white;
+    color:#06152f;
+    border:none;
+    padding:12px 24px;
+    border-radius:999px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    opacity:.9;
+}
+
+</style>
+</head>
+<body>
+
+<h1>DICE OF FATE</h1>
+
+<div class="subtitle">
+In millions of possibilities, which story will find you?
+</div>
+
+<div class="dice" id="dice">
+🎲
+</div>
+
+<div class="modal" id="modal">
+
+    <div class="card">
+
+        <div class="author" id="author"></div>
+
+        <div class="quote" id="quote"></div>
+
+        <button onclick="closeModal()">
+            Roll Again
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const data = [
+
+{author:"Mây",quote:"Giữa hàng triệu khả năng, chúng ta đã gặp nhau."},
+{author:"Aster",quote:"Có những người chỉ cần xuất hiện là đủ."},
+{author:"Author 03",quote:"Quote số 3"},
+{author:"Author 04",quote:"Quote số 4"},
+{author:"Cloud",quote:"Có những người chỉ cần xuất hiện là đủ."},
+{author:"Author 06",quote:"Quote số 6"},
+{author:"Author 07",quote:"Quote số 7"},
+{author:"Author 08",quote:"Quote số 8"},
+{author:"Author 09",quote:"Quote số 9"},
+{author:"Author 10",quote:"Quote số 10"},
+{author:"Author 11",quote:"Quote số 11"},
+{author:"Author 12",quote:"Quote số 12"},
+{author:"Author 13",quote:"Quote số 13"},
+{author:"Author 14",quote:"Quote số 14"},
+{author:"Author 15",quote:"Quote số 15"},
+{author:"Author 16",quote:"Quote số 16"},
+{author:"Author 17",quote:"Quote số 17"},
+{author:"Author 18",quote:"Quote số 18"},
+{author:"Author 19",quote:"Quote số 19"},
+{author:"Author 20",quote:"Quote số 20"},
+{author:"Author 21",quote:"Quote số 21"},
+{author:"Author 22",quote:"Quote số 22"},
+{author:"Author 23",quote:"Quote số 23"},
+{author:"Author 24",quote:"Quote số 24"}
+
+];
+
+const dice = document.getElementById("dice");
+
+dice.addEventListener("click", ()=>{
+
+    dice.classList.add("roll");
+
+    setTimeout(()=>{
+
+        dice.classList.remove("roll");
+
+        const random =
+        data[Math.floor(Math.random()*data.length)];
+
+        document.getElementById("author").innerText =
+        random.author;
+
+        document.getElementById("quote").innerText =
+        random.quote;
+
+        document.getElementById("modal").style.display =
+        "flex";
+
+    },600);
+
+});
+
+function closeModal(){
+    document.getElementById("modal").style.display =
+    "none";
+}
+
+</script>
+
+</body>
+</html>
